@@ -15,8 +15,10 @@ export function TextField({
   label,
   error,
   fullWidth = false,
+  id,
   ...props
 }: TextFieldProps) {
+  const inputId = id ?? (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
   const containerStyle: React.CSSProperties = {
     display: "flex",
     flexDirection: "column",
@@ -49,9 +51,9 @@ export function TextField({
 
   return (
     <div style={containerStyle}>
-      {label && <label style={labelStyle}>{label}</label>}
-      <input style={inputStyle} {...props} />
-      {error && <span style={errorStyle}>{error}</span>}
+      {label && <label htmlFor={inputId} style={labelStyle}>{label}</label>}
+      <input id={inputId} style={inputStyle} {...props} />
+      {error && <span role="alert" style={errorStyle}>{error}</span>}
     </div>
   );
 }
