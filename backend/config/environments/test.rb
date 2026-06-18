@@ -31,6 +31,10 @@ Rails.application.configure do
   # Disable request forgery protection in test environment.
   config.action_controller.allow_forgery_protection = false
 
+  # Disable host authorization for tests; integration session uses www.example.com
+  # which is not a real external host, so the HostAuthorization guard is unnecessary.
+  config.hosts = nil
+
   # Store uploaded files on the local file system in a temporary directory.
   config.active_storage.service = :test
 
